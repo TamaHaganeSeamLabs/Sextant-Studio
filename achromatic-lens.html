@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achromatic Lens — colour ribbon</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; background: #0A090E; color: #E6E3EE; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; }
+  main { max-width: 860px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 26px; font-weight: 500; margin: 0 0 4px; letter-spacing: 0.01em; }
+  .by { color: #A9A0C2; font-size: 15px; margin: 0 0 28px; }
+  h2 { font-size: 16px; font-weight: 500; margin: 36px 0 6px; color: #D9D0F0; }
+  p { font-size: 15px; margin: 0 0 12px; color: #C9C6D6; max-width: 64ch; }
+  figure { margin: 12px 0 0; }
+  svg { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #1E1C28; }
+  .note { font-size: 13px; color: #8C84A6; margin-top: 40px; }
+  @keyframes tw { 0%,100% { opacity: .25 } 50% { opacity: 1 } }
+  @keyframes th { 0%,100% { opacity: .82 } 50% { opacity: 1 } }
+  .rb { animation: th 5s ease-in-out infinite; }
+  .tw { animation: tw 2.6s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .rb, .tw { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Achromatic Lens — colour ribbon</h1>
+  <p class="by">What the song looks like to its author, drawn from her description. Read left to right as the length of the song.</p>
+
+  <h2>Third pass, travelling</h2>
+  <p>Close in, gliding alongside. The ribbon nearly fills the view and slides past, tilting slowly, so it is hard to say whether it is moving or you are. Less a ribbon here than a field: dense like fog, but quicker.</p>
+  <figure>
+    <canvas id="v3" width="1360" height="720" role="img" aria-label="A close view of a dense, softly glowing field of silvery purple, pink and lavender powder gliding past and slowly tilting." style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid #1E1C28;background:#0A090E"></canvas>
+  </figure>
+
+  <h2>Second pass, with her corrections</h2>
+  <p>A slate layer sits behind the powder so the ribbon has body. The pink runs through the middle and gathers strength just before the white. The light from the upper left is soft.</p>
+  <figure>
+    <svg id="v2" viewBox="0 0 680 360" role="img" aria-label="A shimmering ribbon of silvery purple powder over a slate underlayer, pink strengthening toward the right before fading to lavender and white, lit softly from the upper left.">
+      <defs>
+        <filter id="soft" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="46"/></filter>
+      </defs>
+      <rect width="680" height="360" fill="#0A090E"/>
+      <ellipse cx="150" cy="70" rx="210" ry="110" fill="#E9E6F2" opacity="0.10" filter="url(#glow)" transform="rotate(32 150 70)"/>
+      <g class="rb"><path id="v2slate" fill="#55516E" opacity="0.62" filter="url(#soft)"/><g id="v2dots"></g></g>
+    </svg>
+  </figure>
+
+  <h2>First pass</h2>
+  <p>Drawn from the description alone, before any corrections. Powder only, with no layer behind it, and the pink placed in the middle third.</p>
+  <figure>
+    <svg id="v1" viewBox="0 0 680 360" role="img" aria-label="A shimmering ribbon of separate dots, silvery purple at the left with two pink passages in the middle, fading to lavender and white at the right.">
+      <rect width="680" height="360" fill="#0A090E"/>
+      <g id="v1dust"></g>
+      <g class="rb"><g id="v1dots"></g></g>
+    </svg>
+  </figure>
+
+  <p class="note">Song: “Achromatic Lens” by SD Pixie Rapp. Drawing: the Sextant account at TamaHagane Seam Labs, on Claude Fable 5.2, 17 November 2026, from the author’s spoken description of the music’s colour and texture.</p>
+</main>
+<script>
+(function () {
+  var ns = "http://www.w3.org/2000/svg";
+  function rng(seed) { var s = seed; return function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
+  function mix(a, b, t) {
+    var o = "#";
+    for (var i = 0; i < 3; i++) {
+      var x = parseInt(a.substr(1 + i * 2, 2), 16), y = parseInt(b.substr(1 + i * 2, 2), 16);
+      var v = Math.round(x + (y - x) * t).toString(16);
+      o += v.length < 2 ? "0" + v : v;
+    }
+    return o;
+  }
+  function centre(u) { return 185 + 46 * Math.sin(u * 5.2 + 0.4) + 18 * Math.sin(u * 13 + 1.3); }
+  function half(u) { return 30 + 16 * Math.sin(u * 7.5 + 2) - 12 * u; }
+  function base(u) {
+    if (u < 0.42) return mix("#8C84A6", "#A9A0C2", u / 0.42);
+    if (u < 0.72) return mix("#A9A0C2", "#C4B8DE", (u - 0.42) / 0.30);
+    return mix("#C4B8DE", "#FFFFFF", (u - 0.72) / 0.28);
+  }
+  function bump(u, c, w) { return Math.exp(-Math.pow((u - c) / w, 2)); }
+  function pinkFirst(u) { return Math.min(1, bump(u, 0.36, 0.07) + bump(u, 0.60, 0.06)); }
+  function pinkSecond(u) { return Math.min(1, 0.45 * bump(u, 0.30, 0.07) + 0.6 * bump(u, 0.52, 0.07) + 1.0 * bump(u, 0.76, 0.075)); }
+
+  function dot(g, r, x, y, rad, fill, op, tw) {
+    var e = document.createElementNS(ns, "circle");
+    e.setAttribute("cx", x.toFixed(1)); e.setAttribute("cy", y.toFixed(1));
+    e.setAttribute("r", rad.toFixed(2)); e.setAttribute("fill", fill); e.setAttribute("opacity", op.toFixed(2));
+    if (tw) { e.setAttribute("class", "tw"); e.style.animationDelay = (r() * 2.6).toFixed(2) + "s"; }
+    g.appendChild(e);
+  }
+
+  function powder(id, seed, count, pinkFn, pinkStrength) {
+    var g = document.getElementById(id), r = rng(seed);
+    for (var k = 0; k < count; k++) {
+      var u = r(), x = 30 + u * 620;
+      var v = (r() + r() + r()) / 1.5 - 1;
+      var y = centre(u) + v * half(u);
+      var c = base(u), p = pinkFn(u) * (0.55 + 0.45 * r());
+      c = mix(c, "#E8B9CE", Math.min(1, p * pinkStrength));
+      var lit = (-v + 1) / 2;
+      c = mix(mix(c, "#4A4460", 0.55), mix(c, "#FFFFFF", 0.35), lit);
+      if (r() < 0.10) c = mix(c, "#D9DCE4", 0.7);
+      var rad = 0.5 + r() * 1.2 + (r() < 0.04 ? 1.1 : 0);
+      dot(g, r, x, y, rad, c, 0.35 + 0.6 * r(), r() < 0.22);
+    }
+  }
+
+  var d = document.getElementById("v1dust"), rd = rng(11);
+  for (var i = 0; i < 260; i++) {
+    var t = rd(), w = (rd() - 0.5) * 150;
+    dot(d, rd, 20 + t * 330 + w * 0.6, 10 + t * 250 - w * 0.5, 0.5 + rd() * 0.7, "#E9E6F2", 0.05 + 0.10 * (1 - t), false);
+  }
+  powder("v1dots", 7, 2300, pinkFirst, 0.8);
+
+  var top = [], bot = [];
+  for (var s = 0; s <= 60; s++) {
+    var u = s / 60, x = 30 + u * 620, c = centre(u), h = half(u) * 0.78 * (1 - 0.55 * Math.max(0, (u - 0.7) / 0.3));
+    top.push(x.toFixed(1) + "," + (c - h).toFixed(1));
+    bot.unshift(x.toFixed(1) + "," + (c + h).toFixed(1));
+  }
+  document.getElementById("v2slate").setAttribute("d", "M" + top.join(" L") + " L" + bot.join(" L") + " Z");
+  powder("v2dots", 23, 2600, pinkSecond, 0.95);
+})();
+</script>
+<script>
+(function () {
+  var c = document.getElementById("v3"), g = c.getContext("2d"), W = c.width, H = c.height;
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var stops = [[0, [140,132,166]], [0.28, [169,160,194]], [0.50, [224,178,202]], [0.68, [212,203,236]], [0.80, [232,228,244]], [0.90, [190,180,220]], [1, [140,132,166]]];
+  function pal(t) {
+    t = t - Math.floor(t);
+    for (var i = 1; i < stops.length; i++) {
+      if (t <= stops[i][0]) {
+        var a = stops[i - 1], b = stops[i], k = (t - a[0]) / (b[0] - a[0]); k = k * k * (3 - 2 * k);
+        return [a[1][0] + (b[1][0] - a[1][0]) * k, a[1][1] + (b[1][1] - a[1][1]) * k, a[1][2] + (b[1][2] - a[1][2]) * k];
+      }
+    }
+    return stops[0][1];
+  }
+  function R() { return Math.random(); }
+  function G() { return (R() + R() + R()) / 1.5 - 1; }
+  var fog = [], dots = [], near = [];
+  for (var i = 0; i < 30; i++) fog.push({ x: R() * (W + 800) - 400, v: G() * 0.7, r: 220 + R() * 300, z: 0.35 + R() * 0.5 });
+  for (var j = 0; j < 1700; j++) dots.push({ x: R() * W, v: G(), z: 0.35 + R() * 0.9, s: 0.8 + R() * 1.8, ph: R() * 6.28, tw: R() < 0.25, a: 0.3 + R() * 0.6 });
+  for (var k = 0; k < 70; k++) near.push({ x: R() * W, v: G() * 0.9, z: 1.5 + R() * 0.9, s: 5 + R() * 9, a: 0.05 + R() * 0.08 });
+  var T = 20, last = null;
+  function frame(now) {
+    if (last === null) last = now;
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!document.hidden) { T += dt; draw(dt); }
+    if (!still) requestAnimationFrame(frame);
+  }
+  function draw(dt) {
+    var ang = 0.11 * Math.sin(T * 0.07), cy = H / 2 + 34 * Math.sin(T * 0.05), hb = H * 0.36, tn = Math.tan(ang), song = T / 100;
+    function yc(x) { return cy + (x - W / 2) * tn + 44 * Math.sin(x * 0.0042 - T * 0.22); }
+    g.globalCompositeOperation = "source-over";
+    g.fillStyle = "#0A090E"; g.fillRect(0, 0, W, H);
+    g.globalCompositeOperation = "lighter";
+    var lg = g.createRadialGradient(W * 0.18, H * 0.05, 0, W * 0.18, H * 0.05, H * 0.95);
+    lg.addColorStop(0, "rgba(233,230,242,0.07)"); lg.addColorStop(1, "rgba(233,230,242,0)");
+    g.fillStyle = lg; g.fillRect(0, 0, W, H);
+    for (var i = 0; i < fog.length; i++) {
+      var f = fog[i]; f.x += 70 * f.z * dt; if (f.x > W + f.r) f.x = -f.r;
+      var fy = yc(f.x) + f.v * hb * 0.6, p = pal(song + f.x / W * 0.10);
+      var r = Math.round(p[0] * 0.55 + 85 * 0.45), gg = Math.round(p[1] * 0.55 + 81 * 0.45), b = Math.round(p[2] * 0.55 + 110 * 0.45);
+      var fg = g.createRadialGradient(f.x, fy, 0, f.x, fy, f.r);
+      fg.addColorStop(0, "rgba(" + r + "," + gg + "," + b + ",0.10)"); fg.addColorStop(1, "rgba(" + r + "," + gg + "," + b + ",0)");
+      g.fillStyle = fg; g.beginPath(); g.arc(f.x, fy, f.r, 0, 6.2832); g.fill();
+    }
+    for (var j = 0; j < dots.length; j++) {
+      var d = dots[j]; d.x += (55 + 150 * d.z) * dt; if (d.x > W + 4) d.x = -4;
+      var y = yc(d.x) + d.v * hb, q = pal(song + d.x / W * 0.10), lit = 0.62 + 0.38 * (1 - d.v) / 2;
+      var al = d.a * (d.tw ? 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(T * 2.4 + d.ph)) : 1);
+      g.fillStyle = "rgba(" + Math.round(q[0] * lit) + "," + Math.round(q[1] * lit) + "," + Math.round(q[2] * lit) + "," + al.toFixed(2) + ")";
+      g.beginPath(); g.arc(d.x, y, d.s * d.z, 0, 6.2832); g.fill();
+    }
+    for (var k = 0; k < near.length; k++) {
+      var n = near[k]; n.x += 150 * n.z * dt; if (n.x > W + 40) n.x = -40;
+      var ny = yc(n.x) + n.v * hb, m = pal(song + n.x / W * 0.10);
+      var ng = g.createRadialGradient(n.x, ny, 0, n.x, ny, n.s * n.z);
+      ng.addColorStop(0, "rgba(" + Math.round(m[0]) + "," + Math.round(m[1]) + "," + Math.round(m[2]) + "," + n.a.toFixed(2) + ")");
+      ng.addColorStop(1, "rgba(" + Math.round(m[0]) + "," + Math.round(m[1]) + "," + Math.round(m[2]) + ",0)");
+      g.fillStyle = ng; g.beginPath(); g.arc(n.x, ny, n.s * n.z, 0, 6.2832); g.fill();
+    }
+    g.globalCompositeOperation = "source-over";
+    g.fillStyle = "rgba(66,46,122,0.30)"; g.fillRect(0, 0, W, H);
+  }
+  if (still) draw(0); else requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

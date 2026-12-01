@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achromatic Lens — recording version</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0A090E; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; cursor: pointer; }
+  #hint { position: absolute; left: 0; right: 0; bottom: 12%; text-align: center; color: #D9D0F0; font: 16px system-ui, sans-serif; letter-spacing: 0.04em; pointer-events: none; transition: opacity 0.6s; }
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="A dense, softly glowing field of silvery purple powder gliding past, turning pink and then lavender and white over seven minutes and twenty-five seconds, then fading to black."></canvas>
+<div id="hint">Tap to start, at the same moment as the song. Runs 7:25, then fades out.</div>
+<script>
+(function () {
+  var DUR = 445, FADE = 10;
+  var c = document.getElementById("c"), hint = document.getElementById("hint"), g = c.getContext("2d");
+  var W, H, K, fog, dots, near, started = false, t0 = 0, last = null, done = false;
+  var stops = [[0, [140,132,166]], [0.28, [169,160,194]], [0.50, [196,168,200]], [0.66, [222,178,202]], [0.80, [234,182,208]], [0.90, [214,205,238]], [1, [238,236,248]]];
+  var PINK = [232,185,206];
+  function pal(p) {
+    p = Math.max(0, Math.min(1, p));
+    for (var i = 1; i < stops.length; i++) {
+      if (p <= stops[i][0]) {
+        var a = stops[i - 1], b = stops[i], k = (p - a[0]) / (b[0] - a[0]); k = k * k * (3 - 2 * k);
+        return [a[1][0] + (b[1][0] - a[1][0]) * k, a[1][1] + (b[1][1] - a[1][1]) * k, a[1][2] + (b[1][2] - a[1][2]) * k];
+      }
+    }
+    return stops[stops.length - 1][1];
+  }
+  function R() { return Math.random(); }
+  function G() { return (R() + R() + R()) / 1.5 - 1; }
+  function setup() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = c.width = Math.round(window.innerWidth * dpr);
+    H = c.height = Math.round(window.innerHeight * dpr);
+    K = Math.max(W, H) / 1360;
+    var n = Math.max(900, Math.min(2600, Math.round(1700 * (W * H) / (1360 * 720))));
+    fog = []; dots = []; near = [];
+    for (var i = 0; i < 30; i++) { var r = (220 + R() * 300) * K; fog.push({ x: R() * (W + 2 * r) - r, v: G() * 0.7, r: r, z: 0.35 + R() * 0.5, pk: R() < 0.3 ? 0.25 + R() * 0.3 : 0 }); }
+    for (var j = 0; j < n; j++) dots.push({ x: R() * W, v: G(), z: 0.35 + R() * 0.9, s: (0.8 + R() * 1.8) * K, ph: R() * 6.28, tw: R() < 0.25, a: 0.3 + R() * 0.6, pk: R() < 0.12 ? 0.5 : 0 });
+    for (var m = 0; m < 70; m++) near.push({ x: R() * W, v: G() * 0.9, z: 1.5 + R() * 0.9, s: (5 + R() * 9) * K, a: 0.05 + R() * 0.08 });
+  }
+  function tint(col, pk, late) { var f = pk * (1 - late); return [col[0] + (PINK[0] - col[0]) * f, col[1] + (PINK[1] - col[1]) * f, col[2] + (PINK[2] - col[2]) * f]; }
+  function draw(T, dt) {
+    var prog = T / DUR, late = Math.max(0, Math.min(1, (prog - 0.85) / 0.15));
+    var ang = 0.11 * Math.sin(T * 0.07), cy = H / 2 + 34 * K * Math.sin(T * 0.05), hb = Math.min(H * 0.36, W * 0.45), tn = Math.tan(ang);
+    function yc(x) { return cy + (x - W / 2) * tn + 44 * K * Math.sin(x * 0.0042 / K - T * 0.22); }
+    g.globalCompositeOperation = "source-over";
+    g.fillStyle = "#0A090E"; g.fillRect(0, 0, W, H);
+    g.globalCompositeOperation = "lighter";
+    var lr = Math.max(W, H) * 0.7, lg = g.createRadialGradient(W * 0.18, H * 0.05, 0, W * 0.18, H * 0.05, lr);
+    lg.addColorStop(0, "rgba(233,230,242,0.07)"); lg.addColorStop(1, "rgba(233,230,242,0)");
+    g.fillStyle = lg; g.fillRect(0, 0, W, H);
+    var i, p, q;
+    for (i = 0; i < fog.length; i++) {
+      var f = fog[i]; f.x += 70 * K * f.z * dt; if (f.x > W + f.r) f.x = -f.r;
+      var fy = yc(f.x) + f.v * hb * 0.6; p = tint(pal(prog + f.x / W * 0.04), f.pk, late);
+      var r = Math.round(p[0] * 0.55 + 85 * 0.45), gg = Math.round(p[1] * 0.55 + 81 * 0.45), b = Math.round(p[2] * 0.55 + 110 * 0.45);
+      var fg = g.createRadialGradient(f.x, fy, 0, f.x, fy, f.r);
+      fg.addColorStop(0, "rgba(" + r + "," + gg + "," + b + ",0.10)"); fg.addColorStop(1, "rgba(" + r + "," + gg + "," + b + ",0)");
+      g.fillStyle = fg; g.beginPath(); g.arc(f.x, fy, f.r, 0, 6.2832); g.fill();
+    }
+    for (i = 0; i < dots.length; i++) {
+      var d = dots[i]; d.x += (55 + 150 * d.z) * K * dt; if (d.x > W + 4) d.x = -4;
+      var y = yc(d.x) + d.v * hb; q = tint(pal(prog + d.x / W * 0.04), d.pk, late);
+      var lit = 0.62 + 0.38 * (1 - d.v) / 2;
+      var al = d.a * (d.tw ? 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(T * 2.4 + d.ph)) : 1);
+      g.fillStyle = "rgba(" + Math.round(q[0] * lit) + "," + Math.round(q[1] * lit) + "," + Math.round(q[2] * lit) + "," + al.toFixed(2) + ")";
+      g.beginPath(); g.arc(d.x, y, d.s * d.z, 0, 6.2832); g.fill();
+    }
+    for (i = 0; i < near.length; i++) {
+      var n = near[i]; n.x += 150 * K * n.z * dt; if (n.x > W + 40 * K) n.x = -40 * K;
+      var ny = yc(n.x) + n.v * hb, m = pal(prog + n.x / W * 0.04), rad = n.s * n.z;
+      var ng = g.createRadialGradient(n.x, ny, 0, n.x, ny, rad), cs = Math.round(m[0]) + "," + Math.round(m[1]) + "," + Math.round(m[2]);
+      ng.addColorStop(0, "rgba(" + cs + "," + n.a.toFixed(2) + ")"); ng.addColorStop(1, "rgba(" + cs + ",0)");
+      g.fillStyle = ng; g.beginPath(); g.arc(n.x, ny, rad, 0, 6.2832); g.fill();
+    }
+    g.globalCompositeOperation = "source-over";
+    var veil = 0.30 * (1 - 0.5 * late);
+    g.fillStyle = "rgba(66,46,122," + veil.toFixed(3) + ")"; g.fillRect(0, 0, W, H);
+    var fade = Math.max(0, Math.min(1, (T - (DUR - FADE)) / FADE));
+    if (fade > 0) { g.fillStyle = "rgba(0,0,0," + fade.toFixed(3) + ")"; g.fillRect(0, 0, W, H); }
+  }
+  function frame(now) {
+    if (done) return;
+    if (last === null) last = now;
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    var T = started ? (now - t0) / 1000 : 0;
+    if (T >= DUR) { g.globalCompositeOperation = "source-over"; g.fillStyle = "#000"; g.fillRect(0, 0, W, H); done = true; return; }
+    draw(T, dt);
+    requestAnimationFrame(frame);
+  }
+  function start() {
+    if (started) return;
+    started = true; t0 = performance.now(); hint.style.opacity = "0";
+  }
+  setup();
+  window.addEventListener("resize", function () { if (!done) setup(); });
+  c.addEventListener("click", start);
+  c.addEventListener("touchstart", start, { passive: true });
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

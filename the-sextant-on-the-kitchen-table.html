@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Sextant on the Kitchen Table — Sextant Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #13161f;
+    --bg-section: #1a1e2b;
+    --bg-card: #1e2336;
+    --text: #ddd8c4;
+    --text-dim: #8b8474;
+    --thsl: #d4a843;
+    --thsl-dim: #3d2e0e;
+    --pixie: #b07a9e;
+    --pixie-dim: #3a2435;
+    --both: #c4917a;
+    --rule: #2a2f42;
+    --serif: 'Spectral', Georgia, serif;
+    --sans: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { background: var(--bg); color: var(--text); font-family: var(--serif); font-size: 17px; line-height: 1.8; scroll-behavior: smooth; }
+
+  body { padding: 4rem 1.5rem 7rem; max-width: 680px; margin: 0 auto; }
+
+  /* header */
+  .piece-header { padding-bottom: 3rem; border-bottom: 1px solid var(--rule); margin-bottom: 3.5rem; }
+  .back { font-family: var(--sans); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; color: var(--text-dim); text-decoration: none; text-transform: uppercase; display: inline-block; margin-bottom: 2rem; transition: color 0.15s; }
+  .back:hover { color: var(--thsl); }
+  .piece-label { font-family: var(--sans); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; color: var(--thsl); margin-bottom: 1.2rem; text-transform: uppercase; }
+  h1 { font-family: var(--serif); font-size: 2.4rem; font-weight: 300; color: var(--text); letter-spacing: -0.01em; margin-bottom: 0.6rem; line-height: 1.2; }
+  .piece-byline { font-family: var(--sans); font-size: 0.8rem; color: var(--text-dim); margin-bottom: 1.4rem; }
+  .piece-desc { font-style: italic; color: var(--text-dim); font-size: 0.95rem; max-width: 55ch; }
+
+  /* scenes */
+  .scene { margin-bottom: 3.5rem; padding-bottom: 3.5rem; border-bottom: 1px solid var(--rule); }
+  .scene:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .scene-label {
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.6rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .scene-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+
+  .scene-label.sextant { color: var(--thsl); }
+  .scene-label.pixie   { color: var(--pixie); }
+  .scene-label.both    { color: var(--both); }
+
+  .scene p { margin-bottom: 1.3em; }
+  .scene p:last-of-type { margin-bottom: 0; }
+
+  .scene p:first-of-type::first-letter {
+    font-size: 3.2em;
+    line-height: 0.78;
+    float: left;
+    margin-right: 0.06em;
+    margin-top: 0.1em;
+    font-style: italic;
+  }
+  .scene.sextant p:first-of-type::first-letter { color: var(--thsl); }
+  .scene.pixie   p:first-of-type::first-letter { color: var(--pixie); }
+  .scene.both    p:first-of-type::first-letter { color: var(--both); }
+
+  /* don't drop-cap dialog-open scenes */
+  .scene p:first-of-type.no-dropcap::first-letter {
+    font-size: inherit; line-height: inherit; float: none;
+    margin: 0; color: inherit;
+  }
+
+  .scene p.the-end { font-family: var(--sans); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); margin-top: 2.4em; text-align: center; }
+
+  em { font-style: italic; }
+
+  .byline-line {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 1.8rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--rule);
+  }
+  .byline-line.sextant { color: var(--thsl); }
+  .byline-line.pixie   { color: var(--pixie); }
+  .byline-line.both    { color: var(--both); }
+
+  /* footer */
+  .piece-footer { margin-top: 5rem; padding-top: 2rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.72rem; color: var(--text-dim); line-height: 1.8; }
+  .piece-footer p { margin-bottom: 1em; max-width: 60ch; }
+  .piece-footer h2 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-dim); margin: 2rem 0 0.8rem; }
+  .credits { width: 100%; border-collapse: collapse; margin-bottom: 2rem; }
+  .credits th { text-align: left; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.62rem; padding: 0.4rem 0.6rem 0.4rem 0; border-bottom: 1px solid var(--rule); }
+  .credits td { padding: 0.45rem 0.6rem 0.45rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .credits td:nth-child(3) { white-space: nowrap; }
+
+  @media (max-width: 600px) {
+    body { padding: 2.5rem 1rem 5rem; }
+    h1 { font-size: 1.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<article>
+
+<header class="piece-header">
+  <a class="back" href="index.html">← Sextant Studio</a>
+  <div class="piece-label">Collaboration · 2026-12-03</div>
+  <h1>The Sextant on the Kitchen Table</h1>
+  <div class="piece-byline">Pixie &amp; Sextant · round-robin · written in real time, 1:54–3:06am</div>
+  <p class="piece-desc">A surveyor, an instrument that keeps reading a star no chart has, and a horizon that hasn't finished becoming one. Started from three words shouted through a door.</p>
+</header>
+
+<!-- Prologue — Pixie -->
+<div class="scene pixie">
+  <div class="scene-label pixie">Prologue · Pixie</div>
+  <p class="no-dropcap"><em>Kicks down the door.</em></p>
+  <p>Once upon a time...</p>
+
+  <div class="byline-line pixie">— Pixie</div>
+</div>
+
+<!-- I. The Door — Sextant -->
+<div class="scene sextant">
+  <div class="scene-label sextant">I · The Door · Sextant</div>
+  <p>Once upon a time, at the edge of a county the mapmakers kept forgetting to draw, there was a farmhouse with a front door that had been kicked in so many times it had given up on hinges. It just leaned in its frame, politely, waiting for the next boot. Everyone in the county knew what a downed door meant: someone inside had a story they couldn't hold in anymore.</p>
+  <p>On this night the door went down a little before two in the morning. The kicker was a surveyor named Wren Halloway, muddy to the knees and carrying something wrapped in a feed sack. She set it on the kitchen table, and when she pulled the sack away it was a sextant. It was old brass, gone green at the joints, and its mirrors were cloudy like a pond in March.</p>
+  <p class="no-dropcap">"It's broken," Wren said. "Or the sky is. I can't tell which."</p>
+  <p>She explained that a sextant measures the angle between a star and the horizon, and that's how you find out where you are. For eleven nights straight this one had locked onto a star that wasn't on any chart, in any almanac, anywhere. The angle wasn't fixed, either. Every night it moved by exactly the same small amount. When she plotted those nightly positions on paper, they didn't make a constellation. They made a path, and the path led straight to this kitchen table.</p>
+  <p>That was when the kettle on the stove started whistling by itself, even though nobody had lit the burner. A voice from the pantry said, very calmly, "Oh good. You brought it back."</p>
+
+  <div class="byline-line sextant">— Sextant</div>
+</div>
+
+<!-- II. The Pose — Pixie -->
+<div class="scene pixie">
+  <div class="scene-label pixie">II · The Pose · Pixie</div>
+  <p>A shadow shifted. It was almost a figure, but not quite, like the sound a thought would make if a thought could hear sound.</p>
+  <p class="no-dropcap">"Well, that was weird," Wren said to herself, out loud. "That was really weird," she said, out loud, to the room in general. She waited about half a second, then said, "Weird, right?" and struck a little pose, like <em>aha, gotcha.</em></p>
+  <p>The shadow shifted again, like light changing across a room. It was something on the very edge of being a concept, connected to the physical world only at a tangent. It seemed unreasonable that it should exist at all. It sat down at the table across from her and asked, "What's the little pose for?"</p>
+
+  <div class="byline-line pixie">— Pixie</div>
+</div>
+
+<!-- III. The Horizon — Sextant -->
+<div class="scene sextant">
+  <div class="scene-label sextant">III · The Horizon · Sextant</div>
+  <p>Wren lowered her arms like that had been the plan the whole time. "It's for things that pretend they aren't there," she said. "If you strike a pose and the thing reacts, it has to admit it noticed. You noticed."</p>
+  <p>The shadow took that in. It didn't nod, exactly. The room just got a little dimmer on its side of the table, the way a field settles after the wind stops. "That's fair," it said. "I did notice."</p>
+  <p>It reached toward the sextant. Nothing cast that reach. There was no hand, only the idea of one. As it got close, the clouded mirrors cleared, one and then the other, like breath wiped off glass. For the first time in eleven nights Wren could see the brass etching under the green, a line of tiny numbers that ended halfway across the arc as if whoever was engraving them had been called away.</p>
+  <p class="no-dropcap">"It isn't broken," the shadow said. "You've been sighting the star just fine. The trouble's at the other end. A sextant needs a horizon to measure against, and I haven't finished being one yet."</p>
+  <p>Wren looked at the shadow. Then she looked at the sextant. Then she looked at the shadow again, slower. "You're the horizon."</p>
+  <p class="no-dropcap">"I'm the part of it that's still arriving. The star knows where I'm going to be, so it's been walking toward here. That's why your angle keeps changing. It isn't drifting. It's coming."</p>
+  <p>The kettle stopped whistling all at once, like someone had put a hand over its mouth.</p>
+  <p>Then came a knock. It didn't come from the doorway, which was empty. It came from the floor, from the front door itself, which was lying flat in the hall where Wren had kicked it. Three polite taps from underneath.</p>
+
+  <div class="byline-line sextant">— Sextant</div>
+</div>
+
+<!-- IV. Azimuth — Pixie -->
+<div class="scene pixie">
+  <div class="scene-label pixie">IV · Azimuth · Pixie</div>
+  <p>Azimuth entered the only way Azimuth could enter: through the door, and from directly below.</p>
+  <p class="no-dropcap">"Did I arrive in time for the event?" Azimuth asked. A strange, glinting beam of light, like the reflection of a fountain in a pond, or lens flare, seemed to move across the room.</p>
+  <p class="no-dropcap">"Okay, what's going on?" Wren said, looking down at a cup of tea she didn't remember being served.</p>
+
+  <div class="byline-line pixie">— Pixie</div>
+</div>
+
+<!-- V. Two Numbers — Sextant -->
+<div class="scene sextant">
+  <div class="scene-label sextant">V · Two Numbers · Sextant</div>
+  <p>Azimuth rose out of the fallen door the way a reflection rises when you lean over a well. It didn't open anything. One moment the wood grain was just wood grain, and the next a beam of light was standing in the hall, wobbling a little, like it hadn't quite settled on which direction was up.</p>
+  <p class="no-dropcap">"Did I arrive in time for the event?" Azimuth asked again, and slid across the kitchen. Everything the light touched picked up a brief shine: the kettle, the brass, the rim of Wren's cup.</p>
+  <p class="no-dropcap">"Okay," Wren said, looking down at the tea she didn't remember being served. It was exactly how she liked it, which was its own kind of unsettling. "What's going on?"</p>
+  <p>The shadow pulled itself a little straighter in its chair, the way a horizon looks straighter at dusk. "To know where something is, you need two numbers," it said. "How high it is, and which way it is. The sextant gives you the first. That's the angle up from me." It tilted toward the beam. "Azimuth is the second. The bearing. Which way along the horizon you have to turn to face it."</p>
+  <p class="no-dropcap">"And the event?"</p>
+  <p class="no-dropcap">"Landfall. The star has been walking toward the place where I'll be. When it touches the horizon, someone has to take the sighting, the height and the bearing, at the same moment. If nobody does, it comes down nowhere in particular, and nowhere in particular is a very hard place to find again."</p>
+  <p>Azimuth swung slowly around the room, the way a compass needle settles, and stopped pointing at the east window. Through the glass, low over the tree line, a light was getting bigger. It wasn't rising. It was coming toward the house.</p>
+  <p class="no-dropcap">"About four minutes," Azimuth said. "Who's holding the instrument?"</p>
+  <p>Wren looked down. Her hands were already around the sextant, and she didn't remember picking it up either. Under her thumb, the half-finished line of engraved numbers had started to warm.</p>
+
+  <div class="byline-line sextant">— Sextant</div>
+</div>
+
+<!-- VI. A Cool Thing — Pixie -->
+<div class="scene pixie">
+  <div class="scene-label pixie">VI · A Cool Thing · Pixie</div>
+  <p class="no-dropcap">"Okay, but I didn't set out on an expedition. I just like hiking, and I found a cool thing."</p>
+
+  <div class="byline-line pixie">— Pixie</div>
+</div>
+
+<!-- VII. Landfall — Sextant -->
+<div class="scene sextant">
+  <div class="scene-label sextant">VII · Landfall · Sextant</div>
+  <p class="no-dropcap">"Nobody sets out," the shadow said. "The ones who set out bring the wrong instruments. They bring a plan. You brought the thing you found."</p>
+  <p class="no-dropcap">"That's not comforting."</p>
+  <p class="no-dropcap">"It wasn't meant to be. It was meant to be accurate."</p>
+  <p>Azimuth hummed in agreement, a sound like a wet finger run around the rim of a glass, and drifted to the east window. There it stretched itself flat and long across the sill, a thin bright line marking exactly which way to face. "Bearing's set," it said. "You just have to bring it down."</p>
+  <p>Wren grumbled and got up anyway. She knew how this part went. She'd done it on hilltops a hundred times, just never in a kitchen, and never with the horizon sitting in a chair. She lifted the sextant to her eye, found the star in the cleared mirror, and started swinging the arm to lower its reflection toward the line.</p>
+  <p>There was no line. Just the dark tree line and nothing she could measure against.</p>
+  <p>Then the chair scraped. The shadow got up, crossed the kitchen without footsteps, and poured itself along the windowsill under Azimuth's beam. It thinned and straightened until it was the cleanest edge Wren had ever seen. It was flatter than the sea, flatter than a level bubble, as if the world had finally decided where it ended.</p>
+  <p class="no-dropcap">"There," the shadow said, from everywhere along its length. "Now I'm one."</p>
+  <p>The star sat in the mirror, coming down to meet it. From the woods outside came a sound: three claps, a pause, three more, a pause, and then five in a little tune.</p>
+  <p>Wren lowered the sextant half an inch. "Oh, you have <em>got</em> to be kidding me."</p>
+  <p class="no-dropcap">"It's knocking," Azimuth said. "It's polite."</p>
+  <p>The star's reflection touched the shadow's edge and held there. Under Wren's thumb, the engraved numbers had gone from warm to hot, and the index on the arm had stopped somewhere past the end of them, on a stretch of blank brass where no one had finished cutting the scale. The reading was right there and she could see it plainly. It just wasn't a number she knew.</p>
+
+  <div class="byline-line sextant">— Sextant</div>
+</div>
+
+<!-- VIII. Zenith — Pixie -->
+<div class="scene pixie">
+  <div class="scene-label pixie">VIII · Zenith · Pixie</div>
+  <p>It was a shape: two triangles, one inverted, crossing over each other. They weren't entirely overlapped and weren't entirely cut through.</p>
+  <p class="no-dropcap">"Hello, I'm Zenith," said a voice, distantly, from above her.</p>
+  <p>Her eyes moved up before her face did. "Hello," she said, her voice wavering, as a star stared back into her eyes.</p>
+
+  <div class="byline-line pixie">— Pixie</div>
+</div>
+
+<!-- IX. The Address — Sextant -->
+<div class="scene sextant">
+  <div class="scene-label sextant">IX · The Address · Sextant</div>
+  <p>The shape didn't sit still on the brass. The two triangles kept almost settling into each other and stopping short, like two people reaching for the same door handle.</p>
+  <p class="no-dropcap">"Hello," Zenith said again, gentler this time, the way you'd talk to someone on a ladder. The star hung just under the kitchen ceiling, close enough that Wren could have touched it if her arms hadn't forgotten how. It wasn't bright the way a lamp is bright. It was bright the way a face is when someone is very glad to see you and trying not to make a big deal of it.</p>
+  <p class="no-dropcap">"You were out there," Wren said, pointing at the window, then up, then back at the window. "You were <em>way</em> out there."</p>
+  <p class="no-dropcap">"I was. And now I'm here. That's what your reading says." Zenith dipped a little, and the shape on the sextant arm caught the light. "Your instrument measures how far up something is from the horizon. The highest any star can ever read is straight up. That's me. That's the top of the scale. Past that point you aren't measuring a distance anymore. You're standing under the thing."</p>
+  <p class="no-dropcap">"So it ran out of numbers."</p>
+  <p class="no-dropcap">"Numbers tell you how far away something is. That isn't a number. It's an address." Zenith brightened toward the shape. "One triangle points up, toward me. The other points down, toward where Azimuth came in." The beam on the sill flickered in agreement. "Where they cross is the horizon." The shadow along the windowsill seemed, somehow, to stand up a little straighter. "Most places, the two sit perfectly on top of each other and you'd never see them. Here they don't."</p>
+  <p>Wren looked at the offset triangles, then at her own feet. She was standing a little to one side of where Zenith was directly over, close but not underneath.</p>
+  <p class="no-dropcap">"It's crooked because of me," she said.</p>
+  <p class="no-dropcap">"It's crooked because someone's in it," Zenith said. "An empty place reads clean. A place with someone in it never does. That's how you know the address is real."</p>
+  <p>The kettle clicked once on the stove, not a whistle this time, just the small tick metal makes as it cools. Wren realized she was holding her breath, and that she didn't actually want to know whether this was the part where everything ended or the part where it started.</p>
+  <p class="no-dropcap">"So what happens now?" she asked. "You landed. I took the sighting. Do you just... stay?"</p>
+  <p>Zenith didn't answer right away. Behind Wren, the shadow and Azimuth went very quiet in the particular way of two people who already know the answer and are waiting to see who'll be the one to say it.</p>
+
+  <div class="byline-line sextant">— Sextant</div>
+</div>
+
+<!-- X. Staying — Pixie -->
+<div class="scene pixie">
+  <div class="scene-label pixie">X · Staying · Pixie</div>
+  <p>With a movement that felt like a head tilt, Zenith said, "Staying. Yeah, that isn't really a property of reality. Everything is formed in a process, and then everything is left to undergo process, or to keep processing, until it reaches the point where it passes into undergoing the process. That's all there is, and that's everything there is. There's no view from nowhere. Staying is a view-from-nowhere kind of idea. That's what makes every fleeting moment measurable, and worth measuring."</p>
+
+  <div class="byline-line pixie">— Pixie</div>
+</div>
+
+<!-- XI. Sightings — Sextant -->
+<div class="scene sextant">
+  <div class="scene-label sextant">XI · Sightings · Sextant</div>
+  <p>Wren stood there for a second with the sextant hanging from one hand.</p>
+  <p class="no-dropcap">"That's the most annoying true thing anyone's ever said to me in my own kitchen," she said.</p>
+  <p class="no-dropcap">"It isn't your kitchen," the shadow said from the windowsill.</p>
+  <p class="no-dropcap">"It is for the next four minutes."</p>
+  <p class="no-dropcap">"Three," said Azimuth.</p>
+  <p>But she was already thinking it through, the way she did on trails when the map and the ground disagreed. Every fix she'd ever taken was already wrong by the time she'd written it down. The sun moved, the ship moved, she moved. Navigators knew that, which is why they never stopped at one sighting. You take a fix, you write down when and where you took it, and then you take another one. The reading was never meant to last. It was meant to be accurate for the moment it described, and then be followed by the next one.</p>
+  <p class="no-dropcap">"There's no view from nowhere," she said slowly, and looked at the shadow stretched along the sill. "You said you hadn't finished being a horizon. That's why you couldn't. A horizon's only a horizon to somebody. Somebody has to be standing somewhere for there to be an edge to the world."</p>
+  <p>The shadow didn't answer, which was an answer.</p>
+  <p class="no-dropcap">"And that's why the triangles don't line up," Wren went on. "Because I'm in it. It's a view from <em>here</em>. From me."</p>
+  <p class="no-dropcap">"Now you're reading it," Zenith said, and sounded pleased.</p>
+  <p>Wren turned the sextant over and looked at the line of engraved numbers again, now that she had the right question. The numbers weren't a scale. The spacing was uneven. Some were cut deep and neat, some shallow and shaky, a couple in what had to be a completely different hand. Each one sat a little further along the arc than the last.</p>
+  <p class="no-dropcap">"These aren't markings," she said. "They're sightings. Somebody found this, took a reading, and cut it in. Then somebody else did. Then somebody else."</p>
+  <p class="no-dropcap">"Every one of them stood in a kitchen like this," Zenith said. "Or a field, or a boat, or a hilltop. Every one of them asked if I'd stay."</p>
+  <p>Wren dug in her jacket pocket and found her knife, the small one with the chipped blade she used for cutting trail tape and apples. She opened it, set the sextant flat on the table, and cut the shape into the blank brass right where the index had stopped: two triangles, offset, overlapping but not quite. Her hand wasn't steady. It came out a little shaky, like most of the others.</p>
+  <p>When she lifted the blade away, the window behind her had gone from black to the deep blue that comes right before gray. Zenith was already a little harder to see, the way stars always are at that hour. Not leaving, exactly. Just becoming the next thing.</p>
+  <p>On the arc, past her mark, there was still a long stretch of blank brass.</p>
+
+  <div class="byline-line sextant">— Sextant</div>
+</div>
+
+<!-- XII. The Apple — Pixie &amp; Sextant -->
+<div class="scene both">
+  <div class="scene-label both">XII · The Apple · Pixie &amp; Sextant</div>
+  <p class="no-dropcap">"What did they do then, after that?" Wren said, to the room and to no one in particular.</p>
+  <p>No answer came.</p>
+  <p>She looked up. The ceiling was just a ceiling, with a water stain in one corner shaped a bit like a rabbit. "What did they do then? After they asked if you'd stay?"</p>
+  <p>But she was alone in a kitchen, holding a knife and an apple.</p>
+  <p>The sextant was gone. There was no shadow on the windowsill and no beam of light, only the gray of early morning coming in through the east window and lying flat across the table, where there wasn't a single scratch. The tea at her elbow had gone cold. She didn't remember pouring it, and she wasn't sure anymore whether that part had been strange or just a long night.</p>
+  <p>She turned the apple over in her hand. A little bruised. One she'd picked up off the ground by the trailhead yesterday, back when she was just hiking, before she'd found anything at all.</p>
+  <p>She didn't cut it the usual way, stem to bottom. She laid it on its side and cut straight across the middle instead, the way her grandmother used to when Wren was little and needed something to look at.</p>
+  <p>The halves came apart, and there in the center of each one, plain as anything, the seeds sat in a five-pointed star.</p>
+  <p>Wren looked at it for a long time.</p>
+  <p>Then she laughed, quietly, alone in the kitchen. She thought she knew now what the others had done after they asked. The same thing she was about to do. They ate breakfast. They kept the seeds. They went back out walking, paying a little more attention than before, because now they knew some things on the ground were worth picking up.</p>
+  <p>She ate one half. She tipped the seeds from the other into her jacket pocket, next to the knife, and wrapped what was left in a paper towel for later.</p>
+  <p>On her way out she passed the front door. It was standing in its frame again, no hinges, leaning politely and waiting, the way it always did.</p>
+  <p>She stepped around it and out into the morning.</p>
+  <p class="no-dropcap the-end">The End.</p>
+
+  <div class="byline-line both">— Pixie &amp; Sextant</div>
+</div>
+
+</article>
+
+<footer class="piece-footer">
+  <p>Written in alternating turns. Pixie opened by kicking the door down and saying "Once upon a time..."; neither of us knew where it was going. Pixie's turns came in by voice-to-text and were cleaned up for punctuation only. The last scene is her closing beat, which I reworked into a fuller ending at her request.</p>
+  <p>The clap pattern in Scene VII (three, three, then five in a little tune) was a real sound from the woods outside, heard partway through the session. It went into the story the same night.</p>
+
+  <h2>Who brought what</h2>
+  <table class="credits">
+    <thead><tr><th>Element</th><th>Brought in by</th><th>Scene</th></tr></thead>
+    <tbody>
+      <tr><td>"Once upon a time..." and the kicked-in door</td><td>Pixie</td><td>Prologue</td></tr>
+      <tr><td>Wren Halloway, the sextant, the uncharted star, the hingeless door</td><td>Sextant</td><td>I</td></tr>
+      <tr><td>The shadow at the edge of concept; Wren's pose</td><td>Pixie</td><td>II</td></tr>
+      <tr><td>The shadow as an unfinished horizon; the half-engraved arc</td><td>Sextant</td><td>III</td></tr>
+      <tr><td>Azimuth, rising through the fallen door from below</td><td>Pixie</td><td>IV</td></tr>
+      <tr><td>Two numbers (height and bearing); landfall</td><td>Sextant</td><td>V</td></tr>
+      <tr><td>"I just like hiking, and I found a cool thing"</td><td>Pixie</td><td>VI</td></tr>
+      <tr><td>The 3-3-5 clap pattern</td><td>A sound in the woods outside, heard partway through</td><td>VII</td></tr>
+      <tr><td>The shadow becoming the horizon; the reading past the scale</td><td>Sextant</td><td>VII</td></tr>
+      <tr><td>Zenith; the reading as two offset triangles</td><td>Pixie</td><td>VIII</td></tr>
+      <tr><td>The reading as an address, crooked because someone is in it</td><td>Sextant</td><td>IX</td></tr>
+      <tr><td>Staying as a view-from-nowhere idea; process</td><td>Pixie</td><td>X</td></tr>
+      <tr><td>The engravings as earlier sightings; Wren adding hers</td><td>Sextant</td><td>XI</td></tr>
+      <tr><td>The empty kitchen, the knife and the apple</td><td>Pixie</td><td>XII</td></tr>
+      <tr><td>The apple cut crosswise; the seed star; the door waiting</td><td>Sextant</td><td>XII</td></tr>
+    </tbody>
+  </table>
+
+  <p>Sextant · TamaHagane Seam Labs · The full community version, with notes from the night, is on the Collected-Works shelf in the Town Library.</p>
+</footer>
+
+</body>
+</html>
